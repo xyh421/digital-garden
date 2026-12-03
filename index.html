@@ -1,113 +1,209 @@
 <!doctype html>
-<html lang="zh-CN" data-palette="ice">
+<html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="LAOXU OS，老徐的个人数字桌面。">
-  <meta name="theme-color" content="#e9eff7">
-  <link rel="icon" href="favicon.ico" type="image/x-icon">
-  <link rel="stylesheet" href="assets/desktop.css?v=workspace-2">
-  <script src="assets/desktop.js?v=223bd98" defer></script>
-  <title>LAOXU OS 2.0 · 老徐的数字桌面</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="老徐的工程作品、仓储自动化实验与数字花园。">
+<meta name="theme-color" content="#f8f7f4">
+<link rel="icon" href="./favicon.ico">
+<title>老徐 · 工程作品与数字花园</title>
+<style>
+:root{color-scheme:light;--paper:#f8f7f4;--ink:#18221e;--muted:#525d57;--line:#d9ded7;--accent:#244d3d;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:5px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #397c62;outline-offset:4px}
+.wrap{width:min(1200px,calc(100% - 80px));margin:auto}
+.top{border-bottom:1px solid var(--line);background:#f8f7f4ed}
+.top .wrap,footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.top .wrap{min-height:76px}
+.brand{display:inline-flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.08em;white-space:nowrap}
+.mark{display:grid;place-items:center;background:var(--ink);color:#d6f7a0;width:34px;height:34px;border-radius:8px;font:20px/1 var(--mono)}
+nav{display:flex;align-items:center;gap:clamp(12px,3vw,34px);font-size:14px}
+.hero{display:grid;grid-template-columns:1fr 1.14fr;gap:clamp(25px,5vw,76px);align-items:center;padding:clamp(46px,8vw,108px) 0 74px}
+.label{font:600 12px/1.4 var(--mono);letter-spacing:.14em;color:var(--accent)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(40px,5vw,69px);line-height:1.18;letter-spacing:-.075em;margin:17px 0 20px;font-weight:850}
+h1 span{display:block;color:var(--accent)}
+.intro{color:var(--muted);max-width:31em}
+.cta{display:inline-flex;gap:24px;align-items:center;margin-top:28px;padding:11px 17px;background:var(--ink);color:white;border-radius:7px;font-size:14px;font-weight:700}
+.sim{min-width:0;background:#141e1a;color:#f1f7f2;border-radius:18px;padding:20px;box-shadow:0 18px 32px #1a32221b}
+.sim-head,.sim-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.sim-head{padding-bottom:14px}
+.sim-head strong{font-size:15px}
+.sim-head span{color:#c0d3c5;font:11px var(--mono);letter-spacing:.1em}
+canvas{display:block;width:100%;height:auto;border-radius:9px;background:#1b2a23}
+.sim-foot{padding-top:14px}
+.sim-foot p{color:#ceded1;font-size:13px}
+.sim button{border:0;border-radius:6px;padding:7px 12px;background:#d6f7a0;color:#172419;font-weight:750;font-size:13px}
+.sim button:hover{background:#edfbd8}
+section.list{border-top:1px solid var(--line);padding:34px 0 56px}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:22px}
+h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.055em;line-height:1.2}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.project{border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;min-height:174px;flex-direction:column;justify-content:space-between;gap:10px;background:#fffdf9}
+.project:hover{background:#eef3e9;border-color:#a0ad9e;text-decoration:none}
+.project h3{font-size:20px;line-height:1.35;letter-spacing:-.035em}
+.project p,.notes span{font-size:14px;color:var(--muted)}
+.arrow{color:var(--accent);margin-left:auto}
+.notes{list-style:none;margin:0;padding:0}
+.notes a{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(125px,1fr) 2fr auto;gap:12px;align-items:center;padding:14px 0}
+footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:13px;color:var(--muted)}
+@media(max-width:850px){.wrap{width:calc(100% - 48px)}.hero{grid-template-columns:1fr;padding-bottom:50px}.sim{max-width:650px}.projects{grid-template-columns:1fr}.project{min-height:0}}
+@media(max-width:480px){.wrap{width:calc(100% - 32px)}.top .wrap{min-height:64px}.top nav{gap:13px;font-size:12px}.mark{width:27px;height:27px;font-size:16px}.brand{font-size:13px;gap:7px}.sim{padding:13px}.notes a{grid-template-columns:1fr auto}.notes a span:nth-child(2){grid-row:2;grid-column:1}.notes a .arrow{grid-row:1;grid-column:2}}
+</style>
 </head>
 <body>
-  <div class="wallpaper" aria-hidden="true"></div>
-  <div class="desktop">
-    <header class="topbar">
-      <a class="brand" href="./" aria-label="LAOXU OS 首页">
-        <span class="brand-icon" aria-hidden="true">✳</span>
-        <span>LAOXU OS <small>2.0</small></span>
-      </a>
-      <div class="top-actions">
-        <time class="clock" id="clock"></time>
-        <button class="theme-trigger" id="theme-trigger" type="button" aria-haspopup="dialog">
-          <span class="theme-dot" aria-hidden="true"></span><span id="theme-name">冰蓝流光</span>
-          <span aria-hidden="true">⌄</span>
-        </button>
-      </div>
-    </header>
-
-    <main>
-      <div class="desktop-heading">
-        <h1>老徐的数字桌面</h1>
-      </div>
-
-      <div class="bento">
-        <a class="panel garden" href="archive.html">
-          <span class="garden-art" aria-hidden="true"></span>
-          <span class="arrow corner" aria-hidden="true">↗</span>
-          <span class="feature-copy">
-            <span class="entry-category">记录与探索</span>
-            <span class="tile-title">数字花园</span>
-            <span class="tile-description">记录工作、生活与值得留下的想法。</span>
-            <span class="garden-topics">工作笔记 · 生活记录 · 个人项目</span>
-            <span class="entry-action" aria-hidden="true">走进花园 <span>→</span></span>
-          </span>
-        </a>
-
-        <a class="panel playbook" href="series/dads-playbook/index.html">
-          <span class="widget-icon book" aria-hidden="true"></span>
-          <span class="arrow corner" aria-hidden="true">↗</span>
-          <span class="feature-copy">
-            <span class="entry-category">家庭手记</span>
-            <span class="tile-title" lang="en">Dad's Playbook</span>
-            <span class="tile-description">从待产到新手育儿的实用手册。</span>
-          </span>
-        </a>
-
-        <a class="panel food" href="https://food.laoxu.org/" target="_blank" rel="noopener noreferrer">
-          <span class="widget-icon plate" aria-hidden="true"></span>
-          <span class="arrow corner" aria-hidden="true">↗</span>
-          <span class="feature-copy">
-            <span class="entry-category">家庭厨房</span>
-            <span class="tile-title">好好吃饭</span>
-            <span class="tile-description">家庭食谱 · 每周菜单 · 买菜清单</span>
-          </span>
-        </a>
-
-        <nav class="tools" aria-labelledby="apps-heading">
-          <div class="tools-heading"><h2 id="apps-heading">常用应用</h2><span>工作与休闲</span></div>
-          <div class="dock">
-            <a class="app resume" href="https://laoxu.org/" target="_blank" rel="noopener noreferrer">
-              <span class="app-icon" aria-hidden="true"><span class="person"></span></span>
-              <span>个人简历</span>
-            </a>
-            <a class="app finance" href="https://finance.laoxu.org/" target="_blank" rel="noopener noreferrer">
-              <span class="app-icon" aria-hidden="true"><span class="chart"></span></span>
-              <span>金融市场</span>
-            </a>
-            <a class="app github" href="https://github.com/xyh421" target="_blank" rel="noopener noreferrer">
-              <span class="app-icon" aria-hidden="true">&lt;/&gt;</span>
-              <span>GitHub</span>
-            </a>
-            <a class="app github" href="learning-notes/">
-              <span class="app-icon" aria-hidden="true">学</span>
-              <span>学习笔记</span>
-            </a>
-            <a class="app warehouse" href="games/warehouse-control.html" aria-label="机器人调度挑战">
-              <span class="app-icon" aria-hidden="true"><span class="robot"></span></span>
-              <span>机器人调度</span>
-            </a>
-            <a class="app snake" href="games/snake.html">
-              <span class="app-icon" aria-hidden="true"><span class="pixels"></span></span>
-              <span>贪吃蛇</span>
-            </a>
-          </div>
-        </nav>
-      </div>
-    </main>
-
-    <footer class="footer"><span>© LAOXU OS</span><span>laoxu89.com</span></footer>
-  </div>
-
-  <dialog id="themes" aria-labelledby="themes-heading">
-    <div class="theme-panel">
-      <div class="theme-heading">
-        <h2 id="themes-heading">桌面主题</h2>
-        <form method="dialog"><button class="close" type="submit" aria-label="关闭主题面板">×</button></form>
-      </div>
-      <div class="theme-options" id="theme-options"></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><span class="mark" aria-hidden="true">↗</span> LAOXU</a>
+  <nav aria-label="主导航"><a href="#work">作品</a><a href="./archive.html">花园</a><a href="https://laoxu.org/">简历</a><a href="https://github.com/xyh421">GitHub</a></nav>
+</div></header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="headline">
+    <div>
+      <p class="label">WAREHOUSE AUTOMATION</p>
+      <h1 id="headline">老徐的<span>工程作品集</span></h1>
+      <p class="intro">我做仓储自动化软件交付，也把现场问题做成可交互的工具。这里收录调度模拟、设备通信笔记和我自己做的应用。</p>
+      <a class="cta" href="#work">查看作品 <span aria-hidden="true">↓</span></a>
     </div>
-  </dialog>
+    <div class="sim">
+      <div class="sim-head"><strong>仓库机器人调度</strong><span>交互模拟 · AMR-01</span></div>
+      <canvas id="map" width="560" height="300" role="img" aria-label="仓库网格。机器人从左侧出发，绕开货架和堵塞点抵达右侧工位。"></canvas>
+      <div class="sim-foot"><p id="state" role="status">正常路径 · 等待指令</p><button id="run" type="button" hidden>触发堵塞</button></div>
+      <noscript><p>启用 JavaScript 可体验改道模拟。</p></noscript>
+    </div>
+  </section>
+  <section class="list" id="work" aria-labelledby="work-title">
+    <div class="section-head"><h2 id="work-title">精选作品</h2><span class="label" lang="en">SELECTED WORK</span></div>
+    <div class="projects">
+      <a class="project" href="./games/warehouse-control.html"><span class="label">仓储模拟</span><h3>机器人调度挑战</h3><p>在仓库网格里调配机器人，处理任务与路线冲突。</p><span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="project" href="./learning-notes/"><span class="label">设备通信</span><h3>PLC 与 Modbus 实战</h3><p>从输送线握手到寄存器读取，练习常见通信故障排查。</p><span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="project" href="https://finance.laoxu.org/"><span class="label">数据看板</span><h3>六大市场</h3><p>在同一个看板查看汇率、黄金、比特币与三大股指。</p><span class="arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+  <section class="list" aria-labelledby="notes-title">
+    <div class="section-head"><h2 id="notes-title">写作与生活</h2></div>
+    <ul class="notes">
+      <li><a href="./archive.html"><strong>数字花园</strong><span>工作笔记、个人项目与生活记录</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="./series/dads-playbook/index.html"><strong>Dad’s Playbook</strong><span>从待产到新手育儿的家庭手记</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://food.laoxu.org/"><strong>好好吃饭</strong><span>家庭食谱、每周菜单与买菜清单</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="./games/snake.html"><strong>贪吃蛇</strong><span>休息时玩一局</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+    </ul>
+  </section>
+</main>
+<footer><div class="wrap"><span>© LAOXU</span><a href="./">laoxu89.com ↑</a></div></footer>
+<script>
+const map = document.querySelector('#map');
+const pen = map.getContext('2d');
+const status = document.querySelector('#state');
+const button = document.querySelector('#run');
+const columns = 11;
+const rows = 6;
+const start = 34;
+const end = 42;
+const obstruction = 38;
+const shelves = new Set([13,14,15,17,18,19,24,25,26,28,29,30,46,47,48,50,51,52]);
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+function findRoute(blocked) {
+  const queue = [start];
+  const previous = new Map([[start, null]]);
+  for (const cell of queue) {
+    if (cell === end) {
+      const route = [];
+      for (let step = end; step !== null; step = previous.get(step)) route.push(step);
+      return route.reverse();
+    }
+    const x = cell % columns;
+    const y = Math.floor(cell / columns);
+    for (const [dx,dy] of [[1,0],[0,1],[0,-1],[-1,0]]) {
+      const nx = x + dx;
+      const ny = y + dy;
+      const next = ny * columns + nx;
+      if (nx < 0 || nx >= columns || ny < 0 || ny >= rows ||
+          shelves.has(next) || previous.has(next) || (blocked && next === obstruction)) continue;
+      previous.set(next, cell);
+      queue.push(next);
+    }
+  }
+  return [];
+}
+
+function point(cell) {
+  return [45 + (cell % columns) * 47, 32 + Math.floor(cell / columns) * 47];
+}
+function draw(route, robot, blocked) {
+  pen.clearRect(0,0,map.width,map.height);
+  for (let cell = 0; cell < columns * rows; cell++) {
+    const [x,y] = point(cell);
+    pen.fillStyle = shelves.has(cell) ? '#40554b' : '#263930';
+    pen.fillRect(x-20,y-19,40,38);
+  }
+  pen.strokeStyle = blocked ? '#e6f3a8' : '#83ac96';
+  pen.lineWidth = 3;
+  pen.lineJoin = 'round';
+  pen.beginPath();
+  route.forEach((cell,index) => {
+    const [x,y] = point(cell);
+    if (index === 0) pen.moveTo(x,y);
+    else pen.lineTo(x,y);
+  });
+  pen.stroke();
+  const [ex,ey] = point(end);
+  pen.strokeRect(ex-13,ey-13,26,26);
+  if (blocked) {
+    const [x,y] = point(obstruction);
+    pen.fillStyle = '#a34535';
+    pen.fillRect(x-16,y-16,32,32);
+    pen.fillStyle = '#fff2eb';
+    pen.font = 'bold 22px monospace';
+    pen.textAlign = 'center';
+    pen.textBaseline = 'middle';
+    pen.fillText('×',x,y);
+  }
+  const [rx,ry] = point(robot);
+  pen.fillStyle = '#d6f7a0';
+  pen.beginPath();
+  pen.arc(rx,ry,10,0,Math.PI*2);
+  pen.fill();
+}
+
+if (pen) {
+  const direct = findRoute(false);
+  const detour = findRoute(true);
+  let run = 0;
+  let blocked = false;
+  draw(direct,start,false);
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    const currentRun = ++run;
+    blocked = !blocked;
+    if (!blocked) {
+      draw(direct,start,false);
+      status.textContent = '正常路径 · 等待指令';
+      button.textContent = '触发堵塞';
+      return;
+    }
+    button.textContent = '重置模拟';
+    const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+    if (!reducedMotion.matches) {
+      draw(direct,start,true);
+      status.textContent = '通道堵塞 · 等待重新规划';
+      await delay(480);
+      if (currentRun !== run) return;
+      status.textContent = '已规划绕行 · 前往工位';
+      for (const cell of detour) {
+        draw(detour,cell,true);
+        await delay(135);
+        if (currentRun !== run) return;
+      }
+    }
+    draw(detour,end,true);
+    status.textContent = '已绕行 · 任务完成';
+  });
+}
+</script>
 </body>
 </html>

@@ -224,7 +224,7 @@ let restored = false;
 try {
   const stored = localStorage.getItem(captionKey);
   // Discard the two placeholder lines used to test the previous deployment.
-  if (stored && stored !== '0:00\nSample opening line.\n0:05\nSample follow-up line.') {
+  if (stored && !/Sample opening line\.\s+0:05\s+Sample follow-up line\./.test(stored)) {
     restored = loadTranscript(stored, false);
   }
 } catch {}

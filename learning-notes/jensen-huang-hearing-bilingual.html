@@ -28,7 +28,7 @@
     <h3>字幕跟读</h3>
     <label for="caption-file">导入字幕文件（SRT / VTT）</label>
     <input type="file" id="caption-file" accept=".srt,.vtt">
-    <p id="caption-status" class="meta" role="status">尚未加载全文。你可以粘贴 YouTube 带时间戳的字幕，或导入字幕文件。</p>
+    <p id="caption-status" class="meta" role="status">正在加载全场英文字幕…</p>
     <details><summary>粘贴 YouTube 字幕全文</summary>
       <p class="meta"><a href="https://www.youtube.com/watch?v=crh9VzVThR4" target="_blank" rel="noopener noreferrer">打开原视频 ↗</a>，在视频说明里点 Show transcript，复制带时间戳的字幕。</p>
       <label for="caption-paste">带时间戳的字幕</label>
@@ -182,7 +182,7 @@ chapterSelect.addEventListener('change', () => {
   if (chapterSelect.value) seek(Number(chapterSelect.value));
   chapterSelect.value = '';
 });
-captionList.textContent = '加载后，全场字幕将显示在此。点击任一句可跳转视频。';
+captionList.textContent = '点击任一句可跳转视频。';
 const captionKey = 'hearing-crh9VzVThR4-subtitles-v1';
 function loadTranscript(source, remember = true) {
   const parsedFile = parseSubtitles(source);
@@ -203,10 +203,32 @@ function loadTranscript(source, remember = true) {
   syncCaptions();
   return true;
 }
+async function loadDefaultTranscript() {
+  try {
+    const response = await fetch('jensen-huang-hearing-subtitles.json');
+    if (!response.ok) throw new Error('Subtitle request failed');
+    const rows = await response.json();
+    if (cues.length) return;
+    showCues(rows.map(([start, body], index) => ({
+      start,
+      end: rows[index + 1]?.[0] ?? 11469,
+      body
+    })));
+    captionStatus.textContent = '已加载全场英文字幕，共 ' + rows.length + ' 条。';
+    syncCaptions();
+  } catch {
+    if (!cues.length) captionStatus.textContent = '默认字幕暂未加载。可刷新页面，或手动导入字幕。';
+  }
+}
+let restored = false;
 try {
   const stored = localStorage.getItem(captionKey);
-  if (stored) loadTranscript(stored, false);
+  // Discard the two placeholder lines used to test the previous deployment.
+  if (stored && stored !== '0:00\nSample opening line.\n0:05\nSample follow-up line.') {
+    restored = loadTranscript(stored, false);
+  }
 } catch {}
+if (!restored) loadDefaultTranscript();
 document.querySelector('#paste-load').addEventListener('click', () => {
   const field = document.querySelector('#caption-paste');
   if (loadTranscript(field.value)) field.value = '';

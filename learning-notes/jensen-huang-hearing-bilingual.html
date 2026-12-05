@@ -6,7 +6,7 @@
 :root{color-scheme:light dark;--bg:#f8f7f4;--text:#18221e;--muted:#4f5e55;--accent:#245b47;--line:#d6ded5;--card:#edf2ea}
 @media(prefers-color-scheme:dark){:root{--bg:#17201c;--text:#eef3ef;--muted:#b5c2b9;--accent:#a9e3c3;--line:#39483e;--card:#232f28}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.7 system-ui,sans-serif}.wrap{width:min(980px,calc(100% - 32px));margin:auto}a{color:var(--accent);text-underline-offset:.2em}a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.bar{padding:14px 0;border-bottom:1px solid var(--line);font-size:.9rem}.bar nav{display:flex;gap:16px;flex-wrap:wrap}.hero{padding:clamp(30px,7vw,73px) 0 14px}h1{font-size:clamp(35px,6vw,65px);line-height:1.13;letter-spacing:-.045em;margin:.2em 0 .35em}h2{line-height:1.3;margin:0 0 10px}p{margin:0 0 12px}.meta,.phrase{font-size:.9rem;color:var(--muted)}.resources,.toc{padding:16px;background:var(--card);border-radius:9px;margin:18px 0}.resources ul,.toc ol{padding-left:1.4em;margin:8px 0}.toc ol{columns:2}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pair>div{padding:14px 17px;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}.pair>div:before{display:block;color:var(--muted);font-size:.77rem;margin-bottom:6px;content:"English"}.pair>.translation:before{content:"中文"}section{padding:22px 0;border-top:1px solid var(--line)}.phrase{margin:10px 0 0}.toggle{display:inline-flex;gap:7px;align-items:center;margin:4px 0 17px}.toggle input{width:18px;height:18px;accent-color:var(--accent)}main:has(#english-only:checked) .translation{display:none}main:has(#english-only:checked) .pair{grid-template-columns:1fr}footer{padding:18px 0;border-top:1px solid var(--line)}@media(max-width:630px){.pair{grid-template-columns:1fr}.toc ol{columns:1}}
-.watch-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}.video-box{position:relative;aspect-ratio:16/9;background:#111;border-radius:8px;overflow:hidden;margin-bottom:10px}.video-box iframe{width:100%;height:100%;border:0}.watch-grid select,.caption-panel input{font:inherit;max-width:100%}.caption-panel h3{margin:0 0 8px}.caption-panel>label[for],.caption-panel>input{display:block}.caption-scroll{height:clamp(240px,44vh,490px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:8px;margin:9px 0;padding:4px}.caption-row{display:block;width:100%;background:none;border:0;border-radius:5px;color:var(--text);padding:9px;text-align:left;font:inherit;cursor:pointer;white-space:pre-line;overflow-wrap:anywhere}.caption-row time{display:block;font-size:.78rem;color:var(--accent)}.caption-row[aria-current=true]{background:var(--card);box-shadow:inset 3px 0 var(--accent)}.caption-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}@media(max-width:720px){.watch-grid{grid-template-columns:1fr}}</style></head><body>
+.watch-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}.video-box{position:relative;aspect-ratio:16/9;background:#111;border-radius:8px;overflow:hidden;margin-bottom:10px}.video-box iframe{width:100%;height:100%;border:0}.watch-grid select,.caption-panel input{font:inherit;max-width:100%}.caption-panel h3{margin:0 0 8px}.caption-panel>label[for],.caption-panel>input{display:block}.caption-scroll{height:clamp(240px,44vh,490px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:8px;margin:9px 0;padding:4px}.caption-row{display:block;width:100%;background:none;border:0;border-radius:5px;color:var(--text);padding:9px;text-align:left;font:inherit;cursor:pointer;white-space:pre-line;overflow-wrap:anywhere}.caption-row time{display:block;font-size:.78rem;color:var(--accent)}.caption-row[aria-current=true]{background:var(--card);box-shadow:inset 3px 0 var(--accent)}.caption-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}@media(max-width:720px){.watch-grid{grid-template-columns:1fr}}.word-lookup{margin:10px 0;background:var(--card);padding:9px 11px;border-radius:7px;font-size:.88rem}.word-lookup label{display:block}.word-lookup>div{display:flex;gap:5px}.word-lookup input{min-width:0;width:100%;padding:4px 6px}.word-lookup p{margin:4px 0 0}.caption-row{cursor:auto}.caption-row button{display:block;padding:0;border:0;background:none;color:var(--accent);font:inherit;font-size:.78rem;text-decoration:underline;cursor:pointer}.caption-text{user-select:text;cursor:text}</style></head><body>
 <header class="bar"><nav class="wrap" aria-label="站点导航"><a href="../">老徐后花园</a><a href="./#english">学习笔记</a><a href="jensen-huang-hearing-english.html">商务英语精读</a></nav></header>
 <main class="wrap">
 <header class="hero"><p class="meta">商务英语 · 2026 年 12 月 3 日美国参议院银行委员会听证会</p><h1>黄仁勋听证会<br>中英对照学习笔记</h1><p lang="en">Protecting America’s AI Advantage — Oversight of U.S. Export Controls</p><p>从开场到散会，按时间顺序阅读英文概述与中文对照。每节附一个词组和原视频位置，适合先听一遍，再关掉中文复述。</p></header>
@@ -36,6 +36,12 @@
       <button type="button" id="paste-load">加载字幕</button>
     </details>
     <label><input type="checkbox" id="follow-captions" checked>自动跟随</label>
+    <form class="word-lookup" id="word-lookup">
+      <label for="word-input">双击字幕里的英文单词，或手动查词</label>
+      <div><input id="word-input" type="search" autocomplete="off" placeholder="例如 oversight" aria-describedby="word-meaning"><button type="submit">查词</button></div>
+      <p id="word-meaning" role="status"></p>
+      <a id="word-link" target="_blank" rel="noopener noreferrer" hidden>打开有道词典 ↗</a>
+    </form>
     <div class="caption-scroll" id="caption-scroll" tabindex="0" role="region" aria-label="字幕正文"></div>
     <p class="meta"><a href="https://tommyxtopher.substack.com/p/jensen-huang-senate-hearing-12-03" target="_blank" rel="noopener noreferrer">另开英文逐字稿 ↗</a></p>
   </div>
@@ -61,6 +67,35 @@ const captionList = document.querySelector('#caption-scroll');
 const captionStatus = document.querySelector('#caption-status');
 const playerStatus = document.querySelector('#player-status');
 const follow = document.querySelector('#follow-captions');
+
+const glossary = {"adjourn":"宣布散会","adversary":"对手，敌对方","advocate":"倡导，公开支持","affair":"事件；私人关系语境中可指婚外情","allegation":"指控，尚待证实的说法","allege":"指称，声称","allocation":"分配，配额安排","amendment":"修正案；对提案的修改","anchor customer":"核心客户，通常能为供应商提供关键业务量","appear":"出席，在听证会上到场作证","appalling":"令人震惊的，骇人的","authorize":"授权，批准","bipartisan":"两党共同参与或支持的","breach":"违反，违约；安全漏洞","buffer":"缓冲，暂存","circumvent":"规避，绕过","clarify":"澄清，说明","collateral damage":"附带损害","committee":"委员会","commodity":"商品；大宗商品","compliance":"合规，遵守法律或规定","comply":"遵守；常搭配 comply with","concede":"承认，让步","conduct":"开展，进行；作名词时指行为","conflict of interest":"利益冲突","congressional":"国会的","consent":"同意，许可","constraint":"限制条件","convention":"惯例；大会","cooperate":"合作，配合","corporate governance":"公司治理","counterpart":"对等职位的人，同行","credible":"可信的","criterion":"标准，判定依据；复数 criteria","defendant":"被告","deliberate":"经过深思熟虑的；作动词时指审议","detain":"扣留，拘留","deter":"阻止，威慑","deterrence":"威慑","disclose":"披露，公开","disclosure":"披露，公开说明","discretion":"自行决定的权力，裁量权","disproportionate":"不成比例的","diversion":"转移；出口语境中指货物被转往其他目的地或终端用户","domestic":"国内的，本国的","dominance":"主导地位，优势","downstream":"下游的，供应链后续环节的","due diligence":"尽职调查，合理核查","due care":"应尽的注意义务","ecosystem":"生态系统；产业生态","eligible":"具备资格的","embargo":"禁运","enforce":"执行法律或规定","enforcement":"执法，执行规定","end user":"终端用户","entity":"实体，机构","entity list":"实体清单；列入后相关交易可能受到额外出口限制","esoteric":"晦涩的，只有少数内行人懂的","evidence":"证据","exempt":"豁免的；使免于","export controls":"出口管制","export":"出口","facilitate":"促进，便利","federal":"联邦的","fiduciary":"受托的；负有信义义务的","flagrant":"公然的，恶劣的","framework":"框架，制度体系","governance":"治理，管理机制","granted":"获准的；也可表示「诚然」","hearing":"听证会","immunity":"豁免权","immunize":"使免于；这里指使其不必承担责任","imperative":"极其重要的，势在必行的","implement":"实施，落实","implication":"含义，可能产生的影响","impose":"施加，强制实施","inadvertently":"无意中，不经意地","incentive":"激励，动机","independent":"独立的","indispensable":"不可或缺的","infrastructure":"基础设施","injunction":"法院禁令","inquiry":"询问，调查","intelligence":"情报；也可指智能","intermediary":"中间人，中介机构","intervene":"介入，干预","investigate":"调查","investigation":"调查","iteration":"迭代，更新版本","jeopardize":"危及，使处于危险中","jurisdiction":"管辖权，司法辖区","law enforcement":"执法部门，执法活动","leakage":"泄漏；这里可指受控产品流入未获授权渠道","legislation":"立法，法律","liability":"法律责任；负债","license":"许可证；作动词时指许可","litigation":"诉讼","margins":"利润率；也可指余量","mandate":"授权；强制要求","mandatory":"强制性的","misconduct":"不当行为","moot":"已失去实际意义的；有时也指尚有争议的","motion":"动议，正式提交审议的提案","national security":"国家安全","negligence":"疏忽，过失","notwithstanding":"尽管，即使有","obligation":"义务，责任","obtain":"获得，取得","offshore":"境外的","onboard":"将新客户纳入业务流程；也可指新员工入职","oversight":"监督，监管；an oversight 也可指疏漏","oath":"誓言，宣誓","parity":"对等，相当","patriotism":"爱国主义，爱国精神","penalty":"处罚，罚则","permissible":"允许的","pillar":"支柱；这里可指一项制度的主要组成部分","preeminent":"首要的，最重要的","preservation":"保全，保存；调查中常指保全记录","preserve":"保留，保护","probity":"正直，操守","proceed":"继续进行，进入下一步","procurement":"采购","prohibit":"禁止","proliferation":"扩散，迅速增加","proposal":"提议，提案","prosperity":"繁荣","protocol":"流程规范；也可指通信协议","provision":"条款；也可指提供","pursuant":"依据，按照；常用 pursuant to","questioning":"质询，提问","ranking member":"委员会的首席少数党成员","rebut":"反驳","recall":"回忆；也可指召回","record":"正式记录；for the record 表示「为正式记录起见」","recuse":"回避，退出有关决策","regulatory":"监管的，规制的","reiterate":"重申","reluctant":"不情愿的","resignation":"辞职，辞呈","restriction":"限制","retaliation":"报复，反制","revoke":"撤销，吊销","risk assessment":"风险评估","sanction":"制裁；在另一种语境可指批准","scrutiny":"严格审查，密切关注","senator":"参议员","shipment":"一批货物，发运","smuggle":"走私","smuggling":"走私活动","sovereignty":"主权","statute":"成文法，法规","stipulate":"明确规定","subcommittee":"小组委员会","subpoena":"传票；依法传唤作证或要求提交材料","subsequent":"随后的，后续的","subsidiary":"子公司","supply chain":"供应链","suppress":"压制，抑制","surveillance":"监视，监督","swear":"宣誓；sworn in 表示完成宣誓","tariff":"关税","testify":"作证，提供证词","testimony":"证词；听证会上提交的书面或口头陈述","threshold":"门槛，阈值","traceability":"可追溯性","transaction":"交易","transcript":"逐字稿，转写文本","transparency":"透明度","unanimous":"一致同意的","underpin":"支撑，构成基础","unprecedented":"前所未有的","unsupervised":"无人监督的","upstream":"上游的，供应链前端的","verify":"核实，验证","violate":"违反","violation":"违规，违反行为","waiver":"豁免；放弃某项权利","whistleblower":"举报人","witness":"证人","would-be":"意图成为的，潜在的"};
+const wordField = document.querySelector('#word-input');
+const wordMeaning = document.querySelector('#word-meaning');
+const wordLink = document.querySelector('#word-link');
+function lookupWord(value) {
+  const word = value.trim().toLowerCase().replace(/[’]/g, "'").replace(/[^a-z '-]/g, '').trim();
+  if (!word) return;
+  const base = word.replace(/'s$/, '');
+  const forms = [word,base,base.replace(/ies$/,'y'),base.replace(/es$/,''),base.replace(/s$/,''),
+    base.replace(/ied$/,'y'),base.replace(/ed$/,'e'),base.replace(/ed$/,''),base.replace(/ing$/,'e'),base.replace(/ing$/,'')];
+  const match = forms.find(form => Object.hasOwn(glossary, form));
+  wordField.value = word;
+  wordMeaning.textContent = match ? word + ' · ' + glossary[match] : '词表暂无「' + word + '」的释义，可以打开词典查找。';
+  wordLink.href = 'https://www.youdao.com/result?word=' + encodeURIComponent(word) + '&lang=en';
+  wordLink.hidden = false;
+}
+document.querySelector('#word-lookup').addEventListener('submit', event => {
+  event.preventDefault();
+  lookupWord(wordField.value);
+});
+captionList.addEventListener('dblclick', event => {
+  const line = event.target.closest('.caption-text');
+  if (!line) return;
+  const selection = window.getSelection();
+  const word = selection?.toString().trim();
+  if (word && line.contains(selection.anchorNode) && /^[a-z][a-z’' -]*$/i.test(word)) lookupWord(word);
+});
+
 const videoId = 'crh9VzVThR4';
 const embed = new URL('https://www.youtube.com/embed/' + videoId);
 embed.searchParams.set('enablejsapi', '1');
@@ -138,14 +173,18 @@ function showCues(nextCues) {
   cues = nextCues;
   active = -1;
   buttons = cues.map(cue => {
-    const button = document.createElement('button');
-    const time = document.createElement('time');
-    button.type = 'button';
-    button.className = 'caption-row';
-    time.textContent = displayTime(cue.start);
-    button.append(time, document.createTextNode(cue.body));
-    button.addEventListener('click', () => seek(cue.start));
-    return button;
+    const row = document.createElement('div');
+    const seekButton = document.createElement('button');
+    const text = document.createElement('span');
+    row.className = 'caption-row';
+    seekButton.type = 'button';
+    seekButton.textContent = displayTime(cue.start);
+    seekButton.setAttribute('aria-label', '跳到 ' + seekButton.textContent);
+    seekButton.addEventListener('click', () => seek(cue.start));
+    text.className = 'caption-text';
+    text.textContent = cue.body;
+    row.append(seekButton, text);
+    return row;
   });
   captionList.replaceChildren(...buttons);
   captionList.scrollTop = 0;

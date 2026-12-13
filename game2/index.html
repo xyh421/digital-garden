@@ -1,4 +1,4 @@
-<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>剑修 · 十三境</title>
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>剑修 · 万法篇</title>
 <style>
 *{box-sizing:border-box;user-select:none;touch-action:none}body{margin:0;background:#06151e;color:#ecf9ef;font-family:system-ui;overflow:hidden}canvas{display:block;width:100%;height:100dvh}header,footer,#stats{position:fixed;left:4%;right:4%;display:flex;align-items:center;justify-content:space-between;pointer-events:none}header{top:3%}footer{bottom:4%;font-size:13px;color:#a4c9c7}button,a{pointer-events:auto;color:inherit;text-decoration:none;font:inherit;background:#0b202cba;border:1px solid #679b9d66;border-radius:30px;padding:9px 15px;cursor:pointer}button:hover,a:hover{border-color:#f5dba4;color:#ffe1a0}strong,h1,h2{font-family:KaiTi,STKaiti,serif;letter-spacing:5px;color:#f7dfaf}strong{font-size:24px}#stats{top:12%;font-size:14px}#hp{color:#ff9387}#xp{position:fixed;top:16%;left:4%;width:92%;height:4px;background:#ffffff19}i{display:block;height:100%;background:#76ffdd;box-shadow:0 0 12px #59ffc9}section{position:fixed;left:50%;transform:translate(-50%,-50%);top:50%;width:min(92%,410px);text-align:center;padding:24px;border:1px solid #b9d9cd55;border-radius:22px;background:#071b26f5;box-shadow:0 12px 100px #0009}section button{display:block;width:100%;margin-top:10px;border-radius:12px;padding:13px;color:#91f6da}p{font-size:14px;color:#afcacb;line-height:1.8}section.intro{background:none;border:0;box-shadow:none;top:50%;padding:0;pointer-events:none}h1{font-size:clamp(36px,7vh,70px);letter-spacing:.22em;margin:0 0 33vh;text-shadow:0 3px 22px #001}#panel.intro button{width:190px;background:#f4dba5;color:#11303c;border-radius:30px;letter-spacing:5px;margin:auto;font-weight:bold}#burst{color:#f6d590;font-weight:bold;padding:16px}button:disabled{opacity:.6} [hidden]{display:none!important}@media(max-height:520px){section{padding:8px;max-height:95vh;overflow:auto}section button{padding:7px}h1{margin-bottom:24vh}#stats{top:17%}#xp{top:23%}footer{bottom:1%}}
 body:has(.intro:not([hidden])) :is(#stats,#xp,footer,#pause){visibility:hidden}
@@ -11,10 +11,24 @@ h1{position:fixed;top:-30vh;width:100%;margin:0;font-size:min(6vh,10vw)}
 #choose p{margin:1vh auto;font-size:13px;line-height:1.6}
 #choose #play{padding:10px}
 @media(max-height:560px){#choose p{display:none}#choose #play{margin-top:5px;padding:6px}#choose{top:18vh}h1{top:-34vh}}
-#choose nav{flex-wrap:wrap;max-width:410px;margin:auto;gap:4px}#panel.intro #choose nav button{padding:5px 0;width:13%;font-size:13px}#choose{top:16vh}#choose p{margin:4px auto}#panel.intro #play{padding:9px}@media(max-height:640px){#choose p{display:none}#choose nav{max-width:100%}#panel.intro #choose nav button{width:auto;padding:4px 7px}#choose{top:17vh}}@media(max-height:430px){#panel.intro #choose nav button{padding:2px 4px}#panel.intro #play{padding:4px}}</style>
-<canvas id=c></canvas><header><a href="../archive.html#arcade">‹ 花园</a><strong>剑修</strong><button id=pause>暂停</button></header>
+#choose nav{flex-wrap:wrap;max-width:410px;margin:auto;gap:4px}#panel.intro #choose nav button{padding:5px 0;width:13%;font-size:13px}#choose{top:16vh}#choose p{margin:4px auto}#panel.intro #play{padding:9px}@media(max-height:640px){#choose p{display:none}#choose nav{max-width:100%}#panel.intro #choose nav button{width:auto;padding:4px 7px}#choose{top:17vh}}@media(max-height:430px){#panel.intro #choose nav button{padding:2px 4px}#panel.intro #play{padding:4px}}section.intro{width:min(94%,900px);display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:4vw;overflow:visible}
+#choose{position:static}#panel.intro h1{position:static;font-size:clamp(28px,4vw,44px);letter-spacing:6px;margin:0 0 18px}
+#portrait{width:min(100%,48vh,360px);aspect-ratio:1;justify-self:center;position:relative;border:1px solid #fbe1a1;border-radius:48% 48% 8px 8px;overflow:hidden;box-shadow:0 0 40px #69f0dc33}
+#portrait img{width:100%;display:block}#portrait b{position:absolute;bottom:0;left:0;width:100%;padding:28px 0 10px;background:linear-gradient(transparent,#021222ed);color:#ffeab3;font:25px serif;letter-spacing:6px}
+#panel.intro #choose p{display:block;margin:10px 0}
+#schools{display:flex;gap:6px;justify-content:center}#panel.intro #schools button{width:30%;padding:9px 0;margin:0;background:#081e2d;color:#cadcdc;font-size:14px;letter-spacing:1px;border-radius:8px}
+#panel.intro #schools button.on{border-color:#ffdb8f;color:#ffdb8f;background:#58432766}
+#explain{font-size:13px;color:#ffdb8f;margin:10px auto 16px}
+#panel:not(.intro){max-height:95dvh;overflow:auto;touch-action:pan-y;padding:15px}#panel:not(.intro) *{touch-action:pan-y}#panel h2{margin:6px 0}
+.face{width:min(21vh,145px);border-radius:50%;border:1px solid #edce8a}#avatar{width:46px;height:46px;border:1px solid #e4cd9d;border-radius:50%;vertical-align:middle;margin-right:9px}
+#cast{position:fixed;bottom:12%;left:4%;color:#ffe6b6;font-size:13px}
+body:has(.intro:not([hidden])) #cast,body:has(.intro:not([hidden])) header strong{display:none}
+@media(max-width:720px) and (orientation:portrait){section.intro{display:flex;flex-direction:column;gap:1.5vh;top:52%;max-height:87dvh;overflow:auto;pointer-events:auto;touch-action:pan-y}section.intro *{touch-action:pan-y}#portrait{width:min(66vw,33dvh);flex:none}#panel.intro h1{margin-bottom:8px;font-size:26px}#portrait b{font-size:18px}#choose{width:100%}#avatar{width:34px;height:34px}header strong{font-size:17px}}
+@media(max-height:540px){section.intro{gap:2vw;grid-template-columns:36% 62%}#panel.intro h1{display:none}#panel.intro #choose p{margin:4px 0}#explain{margin:5px}#cast{bottom:20%}}
+</style>
+<canvas id=c></canvas><header><a href="../archive.html#arcade">‹ 花园</a><strong><img id=avatar alt="">剑修</strong><button id=pause>暂停</button></header>
 <div id=stats><span id=hp></span><span id=wave></span><span id=kills></span></div><div id=xp><i id=bar></i></div>
-<footer><span id=info></span><button id=burst>剑气爆发</button></footer><section id=panel class=intro><h1>万剑归宗</h1><div id=choose><nav aria-label="境界预览"><button>炼气</button><button>筑基</button><button>结丹</button><button>元婴</button><button>化神</button><button>炼虚</button><button>合体</button><button>大乘</button><button>真仙</button><button>金仙</button><button>太乙</button><button>大罗</button><button>道祖</button></nav><p><span id=detail></span><br>拖动或 WASD 移动 · 空格释放剑气</p><button id=play>从炼气开始</button></div></section>
+<button id=cast></button><footer><span id=info></span><button id=burst>剑气爆发</button></footer><section id=panel class=intro><div id=portrait><img id=painting alt="剑修境界立绘"><b id=caption></b></div><div id=choose><h1>万剑归宗</h1><nav aria-label="境界预览"><button>炼气</button><button>筑基</button><button>结丹</button><button>元婴</button><button>化神</button><button>炼虚</button><button>合体</button><button>大乘</button><button>真仙</button><button>金仙</button><button>太乙</button><button>大罗</button><button>道祖</button></nav><p><span id=detail></span><br>拖动或 WASD 移动 · 空格释放剑气</p><div id=schools><button>九霄雷</button><button>寒霜阵</button><button>天剑雨</button></div><div id=explain></div><button id=play>从炼气开始</button></div></section>
 <script>
 const ctx=c.getContext('2d'),tau=2*Math.PI,{sin,cos,hypot,random:R}=Math,teal='#82ffdf',gold='#ffdb8f';
 let W,H,D,p,en,shots,dust,time,age,lv,exp,count,cd,delay,inv,ring,mode='intro',last=0,stick,keys={},best=0,boss=false;
@@ -73,24 +87,61 @@ if(preview>=3)hero(W/2+40,y-39,.46,3,t,true)
 }
 
 let tabs=[...document.querySelectorAll('#panel.intro #choose nav button')]
-function view(q){preview=q;tabs.forEach((b,i)=>{b.className=i==q?'on':'';b.style.setProperty('--tone',colors[i])});detail.textContent='预览 · '+boons[q];detail.style.color=colors[q]}
+const art=q=>'./portraits/'+q+'.webp'
+function view(q){painting.src=art(q);caption.textContent=names[q];preview=q;tabs.forEach((b,i)=>{b.className=i==q?'on':'';b.style.setProperty('--tone',colors[i])});detail.textContent='预览 · '+boons[q];detail.style.color=colors[q]}
 tabs.forEach((b,i)=>b.onclick=()=>view(i));view(0)
 function rank(){return names[realm]+' '+(lv-10*realm)+'层'}
 let nums=[],notice='',ttl=0,cleared=false
 const floorNo=()=>lv-realm*10,need=()=>5+realm*2+Math.floor(floorNo()/3)
-function init(){nums=[];ttl=0;cleared=false;realm=echo=flare=0;p={x:W/2,y:H/2,h:6,max:6,n:3,power:1,speed:190,rate:.46};en=[];shots=[];dust=[];time=age=exp=count=cd=delay=inv=ring=0;lv=1;boss=false;hud()}
+function init(){effects=[];spellCD=.6;avatar.src=art(0);nums=[];ttl=0;cleared=false;realm=echo=flare=0;p={x:W/2,y:H/2,h:6,max:6,n:3,power:1,speed:190,rate:.46};en=[];shots=[];dust=[];time=age=exp=count=cd=delay=inv=ring=0;lv=1;boss=false;hud()}
 function hud(){hp.textContent='♥ '+p.h+' / '+p.max;let king=en.find(e=>e.b);wave.textContent=king?(realm==7?'渡劫 ':realm==12?'烛龙魔君 ':'妖王 ')+Math.ceil(king.h*100/king.max)+'%':rank();kills.textContent='斩妖 '+count;info.textContent='飞剑 × '+p.n+' · '+(boss?rank():'修为 '+exp+'/'+need());bar.style.background=colors[realm];bar.style.width=Math.min(100,(king?king.h/king.max:exp/need())*100)+'%';burst.textContent=cd>0?'剑气 '+Math.ceil(cd)+'s':'剑气爆发';burst.disabled=cd>0||mode!='run';pause.disabled=mode!='run'&&mode!='paused'}
 function run(){mode='run';panel.hidden=true;pause.textContent='暂停';hud()}
 function start(){init();run();for(let j=0;j<6;j++)spawn(j*tau/6,false,true)}
 play.onclick=start;
-function menu(m,t,s,opts){mode=m;stick=null;keys={};panel.className='';panel.hidden=false;panel.innerHTML='<h2>'+t+'</h2><p>'+s+'</p>';for(let [l,f] of opts){let b=document.createElement('button');b.textContent=l;b.onclick=f;panel.append(b)}hud()}
-pause.onclick=()=>{if(mode=='paused')run();else if(mode=='run'){pause.textContent='继续';menu('paused','收剑暂歇','每境十层，五层选功法，十层斩妖王。<br>大乘渡劫后飞升，通关道祖十层。',[['继续',run],['重新开始',start]])}}
+let school=0,spellCD=.6,effects=[]
+const magic=['九霄雷','寒霜阵','天剑雨'],descriptions=['雷电连锁追击 · 优先锁定妖王','冰封群控 · 冻结并击伤周围妖怪','剑雨持续轰击 · 封锁密集妖群']
+const picks=[...document.querySelectorAll('#schools button')]
+function selectSpell(i){school=i;explain.textContent=descriptions[i];picks.forEach((b,j)=>b.className=i===j?'on':'');cast.textContent=magic[i]+' ↻'}
+picks.forEach((b,i)=>b.onclick=()=>selectSpell(i));selectSpell(0)
+cast.onclick=()=>{if(mode==='run')selectSpell((school+1)%3)}
+function spells(dt){
+spellCD-=dt
+for(let f of effects){f.t-=dt;if(f.k===2&&f.t>0&&age>=f.next){f.next=age+.26;for(let e of en)if(dist(f,e)<f.r)hit(e,p.power+realm+1)}}
+effects=effects.filter(f=>f.t>0)
+let targets=en.filter(e=>e.h>0&&e.x>0&&e.x<W&&e.y>0&&e.y<H)
+if(spellCD<=0&&targets.length){
+let f={x:p.x,y:p.y,k:school,t:.48,r:Math.min(230,145+realm*8)}
+if(school===0){
+f.chain=[{x:p.x,y:p.y}];let a=targets.find(e=>e.b)||targets[0]
+for(let i=0;i<5+realm&&a;i++){f.chain.push({x:a.x,y:a.y});hit(a,p.power*2+3);targets=targets.filter(e=>e!==a);a=targets.sort((b,c)=>dist(b,a)-dist(c,a))[0]}
+spellCD=2.5
+}else if(school===1){
+if(dist(targets[0],p)>f.r){f.x=targets[0].x;f.y=targets[0].y}
+for(let e of targets)if(dist(e,f)<=f.r){e.frozen=age+(e.b?.7:1.8);hit(e,p.power*2+4)}
+spellCD=3.5
+}else{
+let a=targets.slice(0,18).map(e=>[e,targets.filter(b=>dist(e,b)<110).length]).sort((a,b)=>b[1]-a[1])[0][0]
+Object.assign(f,{x:a.x,y:a.y,r:115+realm*3,t:1.42,next:age});spellCD=3.6
+}
+effects.push(f)
+}
+}
+function paintMagic(){
+for(let f of effects)at(f.x,f.y,0,()=>{
+ctx.globalAlpha=Math.min(1,f.t*3);ctx.shadowBlur=12;ctx.shadowColor='#79dcff'
+if(!f.k){ctx.beginPath();ctx.moveTo(0,0);for(let j=1;j<f.chain.length;j++){let a=f.chain[j-1],b=f.chain[j];for(let i=1;i<=8;i++)ctx.lineTo(a.x-f.x+(b.x-a.x)*i/8+sin(i*9+age*48)*8,a.y-f.y+(b.y-a.y)*i/8+cos(i*5+age*60)*7)}ctx.strokeStyle='#8174ff';ctx.lineWidth=6;ctx.stroke();ctx.strokeStyle='white';ctx.lineWidth=2;ctx.stroke()}
+else if(f.k===1){let r=f.r*(1-f.t*1.6);circle(0,0,r,'#8feeff33');circle(0,0,r,'#bcffff',3);for(let j=0;j<24;j++)at(0,0,j*tau/24,()=>gem(0,r,17,'#c9ffff'))}
+else{circle(0,0,f.r,'#ffb54420');circle(0,0,f.r,gold,1);for(let j=0;j<14;j++){let y=(1-(f.t*2+j*.38)%1)*f.r*1.55-f.r;let x=sin(j*13)*f.r*.72;sword(x,y,1.87,gold)}}
+})
+}
+function menu(m,t,s,opts){mode=m;stick=null;keys={};panel.className='';panel.hidden=false;panel.innerHTML='<img class=face src="'+art(realm)+'" alt="'+names[realm]+'"><h2>'+t+'</h2><p>'+s+'</p>';for(let [l,f] of opts){let b=document.createElement('button');b.textContent=l;b.onclick=f;panel.append(b)}hud()}
+pause.onclick=()=>{if(mode=='paused')run();else if(mode=='run'){pause.textContent='继续';menu('paused','收剑暂歇','点击左下角法术切换主修，自动施放。<br>每境十层，五层选功法，十层斩妖王。<br>大乘渡劫后飞升，通关道祖十层。',[['继续',run],['重新开始',start]])}}
 onblur=()=>{keys={};stick=null;if(mode=='run')pause.onclick()}
 function upgrade(){
 let up=cleared
 if(up&&realm===12)return end(true)
 exp=0;lv++;cleared=boss=false
-if(up){realm++;flare=1;inv=2;p.max++;p.h=Math.min(p.max,p.h+3);p.power+=2;cd=0
+if(up){realm++;avatar.src=art(realm);flare=1;inv=2;p.max++;p.h=Math.min(p.max,p.h+3);p.power+=2;cd=0
 if(realm===1)p.n+=2;if(realm===2)p.power+=2;if([5,9,12].includes(realm))p.n++
 }else if(floorNo()%3===0)p.power++
 notice=rank();ttl=1.2
@@ -118,11 +169,12 @@ p.x=Math.max(19,Math.min(W-19,p.x+u/l*p.speed*dt));p.y=Math.max(H*.2+15,Math.min
 ttl-=dt;for(let z of nums)z.t-=dt;nums=nums.filter(z=>z.t>0)
 if(time<=0&&en.length<24+realm*9){spawn();time=Math.max(time,-.03)+1/(1.45+.062*lv+.066*realm*realm)}
 en.sort((a,b)=>dist(a,p)-dist(b,p))
+spells(dt);en=en.filter(e=>e.h>0);cast.textContent=magic[school]+' · '+(spellCD>0?spellCD.toFixed(1)+'s':'就绪')+' ↻'
 if(delay<=0&&en.length){delay=p.rate/(1+realm*.066);for(let j=0;j<p.n;j++){let a=j*tau/p.n+age*2;shots.push({x:p.x+cos(a)*43,y:p.y+sin(a)*43,e:en[j%Math.min(en.length,3+realm)],t:2.8,a})}}
 if(realm>=3&&echo<=0&&en.length){echo=realm>=10?.35:.6;let [x,y]=spirit();for(let j=0;j<3;j++)shots.push({x,y,t:3,e:en.find(e=>e.b)||en[j%en.length],a:0,sp:true})}
 for(let s of shots){s.t-=dt;if(s.e.h<=0)s.e=en.find(e=>e.h>0);if(!s.e){s.t=0;continue}let e=s.e;s.a=Math.atan2(e.y-s.y,e.x-s.x);let d=dt*520;if(dist(s,e)<d+e.r){hit(e,p.power+(s.sp?(realm>=6?15:3):0));s.t=0;if(mode!='run')return}else{s.x+=cos(s.a)*d;s.y+=sin(s.a)*d}}
 shots=shots.filter(s=>s.t>0);en=en.filter(e=>e.h>0)
-for(let e of en){let a=Math.atan2(p.y-e.y,p.x-e.x);e.flash-=dt;let drift=e.kind==2?.6*sin(age*4):e.kind==0?.28*sin(age*6):0;e.x+=cos(a+drift)*e.s*dt;e.y+=sin(a+drift)*e.s*dt;if(dist(p,e)<e.r+12&&inv<=0){inv=1;p.h=Math.max(0,p.h-1-Math.floor(realm/5)-(e.b?1:0));e.x-=cos(a)*60;e.y-=sin(a)*60;if(!p.h)return end(false)}}
+for(let e of en){let a=Math.atan2(p.y-e.y,p.x-e.x);e.flash-=dt;if(e.frozen>age)continue;let drift=e.kind==2?.6*sin(age*4):e.kind==0?.28*sin(age*6):0;e.x+=cos(a+drift)*e.s*dt;e.y+=sin(a+drift)*e.s*dt;if(dist(p,e)<e.r+12&&inv<=0){inv=1;p.h=Math.max(0,p.h-1-Math.floor(realm/5)-(e.b?1:0));e.x-=cos(a)*60;e.y-=sin(a)*60;if(!p.h)return end(false)}}
 if(cleared||(!boss&&exp>=need()))upgrade();hud()}
 function at(x,y,a,f){ctx.save();ctx.translate(x,y);ctx.rotate(a);f();ctx.restore()}
 function circle(x,y,r,f,stroke=0){ctx.beginPath();ctx.arc(x,y,r,0,tau);if(stroke){ctx.strokeStyle=f;ctx.lineWidth=stroke;ctx.stroke()}else{ctx.fillStyle=f;ctx.fill()}}
@@ -131,8 +183,8 @@ function sword(x,y,a,f){at(x,y,a,()=>{ctx.shadowColor=f;ctx.shadowBlur=10;shape(
 function draw(t){let r=Math.min(W,H)*.37,g=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H)*.65);g.addColorStop(0,'#164449');g.addColorStop(1,'#030b19');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)
 for(let j=0;j<150;j++)circle((j*317.4+sin(t+j)*9)%W,H-(j*137+t*9)%H,1+j%3*.4,j%4?'#7dedd548':'#f8cf8377')
 at(W/2,H/2,t*.025,()=>{for(let q of [.64,.68,.92,1,1.03])circle(0,0,r*q,'#80e4d52b',1);for(let j=0;j<64;j++)at(0,0,j*tau/64,()=>{ctx.fillStyle='#ebd29555';ctx.fillRect(r*.94,0,r*(j%4?.018:.047),1);if(j%8===0){ctx.font='17px serif';ctx.fillText('乾坤震巽坎离艮兑'[j/8],r*.79,5)}})})
-if(mode=='intro'){showcase(t,r);return}
-for(let e of en)monster(e,t)
+if(mode=='intro')return
+for(let e of en){monster(e,t);if(e.frozen>age){circle(e.x,e.y,e.r+4,"#9cefff66");gem(e.x,e.y-e.r,8,"white")}}paintMagic()
 for(let s of shots){at(s.x,s.y,s.a,()=>shape('M-54 0L0 -3V3Z',colors[realm]+'60'));sword(s.x,s.y,s.a,s.sp?gold:colors[realm])}
 hero(p.x,p.y,1,realm,t)
 if(realm>=3)hero(...spirit(),.52,3,t,true)

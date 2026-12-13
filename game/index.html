@@ -1,0 +1,62 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>墨灵渡</title>
+<style>
+*{box-sizing:border-box;user-select:none}body{margin:0;color:#173b39;background:#f6ecd6;font-family:KaiTi,STKaiti,"Noto Serif CJK SC",serif;overflow:hidden}canvas{width:100%;height:100dvh;display:block;touch-action:none;cursor:crosshair}header,footer,aside{position:absolute;left:5%;right:5%;display:flex;align-items:center;gap:14px}header{top:4%;justify-content:space-between}strong{font-size:clamp(24px,4vw,42px);letter-spacing:4px}small{display:inline-block;background:#bf5038;color:linen;font:12px serif;padding:4px;vertical-align:middle;writing-mode:vertical-rl}button{font:inherit;cursor:pointer;border:1px solid #31504a55;border-radius:30px;padding:9px 15px;background:#fff8e556;color:inherit}button:hover{background:#fff8e5}aside{top:14%;justify-content:center;flex-direction:column;gap:5px;pointer-events:none}b{letter-spacing:3px}#life{color:#bb432e}footer{bottom:4%;justify-content:center;color:#ffe7b5}footer button{background:#10343788;border-color:#f8da9c77;min-width:80px}footer button:hover{background:#945338}#tip{position:absolute;bottom:14%;width:100%;text-align:center;color:ivory;text-shadow:0 1px 5px #123;pointer-events:none}dialog{background:#fff3d9;color:#183e39;border:1px solid #987;padding:32px;text-align:center;border-radius:12px;max-width:90%}dialog::backdrop{background:#05282c99}dialog button{background:#234944;color:white}dialog button:hover{background:#a74730}p{line-height:2}
+@media(max-width:400px){header{left:3%;right:3%;gap:3px}header button{padding:8px;font-size:13px}strong{letter-spacing:1px}}</style>
+<canvas id=c></canvas><header><strong><a href="../archive.html#arcade" style="font-size:18px;text-decoration:none;color:inherit" aria-label="返回后花园">‹ </a>墨灵渡<small>绘灵</small></strong><div><button id=sound>音效 开</button> <button id=pause>Ⅱ 暂停</button></div></header>
+<aside><b id=stage></b><div><span id=life></span>　灵分 <span id=score>0</span></div></aside>
+<div id=tip>在画面任意处画出墨怪头顶的符号</div>
+<footer><button>━　风</button><button>┃　雷</button><button>◯　月</button></footer>
+<dialog id=box><h2 id=title></h2><p id=desc></p><button id=go>继续</button></dialog>
+<script>
+let x=c.getContext('2d'),bg=document.createElement('canvas'),W,H,S,pi=Math.PI,R=Math.random,sin=Math.sin,cos=Math.cos;
+function dot(a,b,r,f,h=r){x.fillStyle=f;x.beginPath();x.ellipse(a,b,r,h,0,0,7);x.fill()}
+function path(d,f,l=0){let p=new Path2D(d);if(l){x.strokeStyle=f;x.lineWidth=l;x.stroke(p)}else{x.fillStyle=f;x.fill(p)}}
+function at(a,b,s,fn){x.save();x.translate(a,b);x.scale(s,s);fn();x.restore()}
+function scene(){
+W=innerWidth;H=c.clientHeight;S=Math.min(W/530,H/760,1.4);let d=Math.min(devicePixelRatio,2);bg.width=c.width=W*d;bg.height=c.height=H*d;x.setTransform(d,0,0,d,0,0);
+let g=x.createLinearGradient(0,0,0,H);['#efe2c4','#fff2d7','#ffce99','#f6dfb6','#72a19a','#204f52','#082e36'].forEach((v,i)=>g.addColorStop(i/6,v));x.fillStyle=g;x.fillRect(0,0,W,H);
+dot(W*.5,H*.38,93*S,'#e86a48');
+for(let i=0;i<85;i++)dot(R()*W,H*(.23+R()*.34),R()*160, '#fff7de25',R()*5);
+['#9eaa9766','#72999499','#437577bb','#245759','#123c40'].forEach((f,j)=>{
+let y=0;for(let i=0;i<W;i++){y=y*.96+R()*3-1.5;let a=Math.abs(i/W-.5)*2,t=H*(.53+j*.042-a*(.29+.065*sin(i/59+j*4)+.03*cos(i/14+j)))+y;x.fillStyle=f;x.fillRect(i,t,1,H*(.6+j*.031)-t)}
+});
+at(.84*W,.55*H,S,()=>{for(let i=0;i<5;i++)at(0,-19*i,1-i*.11,()=>{path('M-24 5V-18H24V5 M-44 -24 Q-28 -17 0 -38 Q28 -17 44 -24 L31 -15H-31Z','#204f50');for(let k=-1;k<2;k++)dot(k*13,-7,2,'#ffcf87',5)});path('M0 -94V-117','#204f50',2)})
+for(let i=0;i<1700;i++){let a=R(),b=R();dot(W*a,H*(.59+b*.41),R()*35,Math.abs(a-.5)<.09*R()?'#ffda93aa':'#fff4cf24',R()*1.3)}
+for(let i=0;i<W*H/24;i++)dot(R()*W,R()*H,.65,'#73421c14')
+bg.getContext('2d').drawImage(c,0,0)}
+scene();onresize=scene;
+let level=1,hp=5,pts=0,hits=0,combo=0,mobs=[],fx=[],pen=[],running=false,clock=0,last=0,mute=false,ac,record=0;
+try{record=+localStorage.foxBest||0}catch{}
+function tone(n){if(mute||!window.AudioContext)return;ac??=new AudioContext();let o=ac.createOscillator(),g=ac.createGain();o.frequency.value=n;o.connect(g);g.connect(ac.destination);g.gain.value=.09;g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.38);o.start();o.stop(ac.currentTime+.4)}
+function hud(){stage.textContent='第'+ ' 一二三四五'[level]+'渡 · '+['','桃溪','云岫','松风','寒潭','归月'][level]+'　'+hits+' / '+(4+level*2);life.textContent='♥'.repeat(hp)+'♡'.repeat(5-hp);score.textContent=pts}
+function spawn(i,k){mobs.push({i,k,y:.35+.07*(i%2),seed:R()*6})}
+function start(){hits=combo=0;running=false;mobs=[];for(let i=0;i<3;i++)spawn(i,(i+level-1)%3);hud();tip.textContent='照着墨怪头顶画符，或点击下方招式'}
+start()
+function modal(t,msg,label,fn){pen=[];title.textContent=t;desc.innerHTML=msg;go.textContent=label;go.onclick=()=>{box.close();fn()};box.showModal()}
+box.oncancel=e=>e.preventDefault()
+pause.onclick=()=>modal('暂歇','在墨怪碰到小船前画出对应符号。<br>连击加分，每渡结束恢复一颗心。<br>最高灵分 '+record,'继续渡河',()=>{})
+sound.onclick=()=>{mute=!mute;sound.textContent='音效 '+(mute?'关':'开');tone(550)}
+function finish(win){record=Math.max(record,pts);try{localStorage.foxBest=record}catch{}let end=!win||level===5;modal(!win?'灵力耗尽':end?'五渡圆满':'渡过一程','灵分 '+pts+'　最高 '+record,end?'再渡一次':'下一渡',()=>{if(end){level=1;hp=5;pts=0}else{level++;hp=Math.min(5,hp+1)}start()})}
+function cast(k){if(box.open)return;let m=mobs.filter(v=>v.k===k).sort((a,b)=>b.y-a.y)[0];if(!m){combo=0;tip.textContent='再试一次，画出头顶的横线、竖线或圆圈';tone(150);return}
+running=true;combo++;pts+=Math.min(combo,8)*10;hits++;tone([440,554,659][k]*1.1**Math.min(combo,5));tip.textContent=combo+' 连击　·　灵分 +'+Math.min(combo,8)*10;fx.push({...m,t:0});mobs.splice(mobs.indexOf(m),1);spawn(m.i,Math.floor(R()*3));hud();if(hits>=4+2*level)finish(true)}
+document.querySelectorAll('footer button').forEach((b,i)=>b.onclick=()=>cast(i))
+c.onpointerdown=e=>{if(!e.isPrimary)return;c.setPointerCapture(e.pointerId);pen=[[e.clientX,e.clientY]]}
+c.onpointermove=e=>{if(pen.length&&e.isPrimary)pen.push([e.clientX,e.clientY])}
+c.onpointercancel=()=>pen=[]
+c.onpointerup=e=>{if(!pen.length||!e.isPrimary)return;let a=pen[0],b=[e.clientX,e.clientY];pen.push(b);let [w,h]=[0,1].map(i=>{let z=pen.map(p=>p[i]);return Math.max(...z)-Math.min(...z)});pen=[];cast(Math.max(w,h)<15?-1:w>h*1.65?0:h>w*1.65?1:Math.hypot(a[0]-b[0],a[1]-b[1])<.65*Math.max(w,h)?2:-1)}
+function frame(t){requestAnimationFrame(frame);let dt=Math.min(.05,(t-last)/1000);last=t;if(box.open)return;clock+=dt;x.drawImage(bg,0,0,W,H);x.lineCap='round';
+for(let i=0;i<19;i++){let a=(i*141+clock*17)%W,b=(i*89+clock*24)%H;at(a,b,1,()=>{x.rotate(clock+i);dot(0,0,5,'#c8583aaa',2)})}
+let boat=H*.79+sin(clock*2)*3;
+at(W/2,boat,S,()=>{
+path('M-100 -9 Q0 10 100 -9 L72 12H-72Z','#112e32');path('M-100 -9 Q0 10 100 -9','#ffc57a',2)
+path('M-65 -6V-72H-44','#183739',3);dot(-48,-53,12,'#ff9a54',16);dot(-48,-53,7,'#ffe499',14)
+path('M10 -5 Q75 7 62 -68 Q54 -49 30 -43Z','#fff4db');dot(0,-23,23,'#fffaea',25)
+path('M-30 -81L-7 -64H7L30 -81L26 -52Q33 -32 0 -25Q-33 -32 -26 -52Z','#fffbee');path('M-25 -72L-14 -62L-23 -55 M25 -72L14 -62L23 -55 M0 -62L4 -55L0 -48L-4 -55','#de5439');for(let i of [-11,11])dot(i,-44,2.6,'#193637',4);dot(0,-38,2,'#183739');path('M-19 -27Q0 -19 19 -27L44 -19L18 -20Q0 -12 -19 -21Z','#cf4223');dot(0,-18,4,'#efb543')})
+for(let m of mobs){if(running)m.y+=dt*(.046+.016*level);if(m.y>.715){m.y=.32;combo=0;hp--;tone(105);hud();tip.textContent='小船受击　−1 ♥';if(!hp){finish(false);return}}
+m.a=W*(.5+(m.i-1)*.29)*(1)+sin(clock+m.seed)*7*S;m.b=m.y*H+cos(clock*2+m.seed)*6*S;
+at(m.a,m.b,S,()=>{for(let j=0;j<16;j++)dot(27*cos(j),24*sin(j),7+4*sin(clock*3+j),'#142933dc');dot(0,0,31,'#132831',29);for(let i of [-10,10])dot(i,2,3.6,'#ffcf76',6);
+dot(0,-49,24,'#173037');dot(0,-49,22,'#ffdf9d');dot(0,-49,20,['#23696a','#b34b35','#554469'][m.k]);path(['M-11 -49H11','M0 -60V-38','M11 -49A11 11 0 1 1 -11 -49A11 11 0 1 1 11 -49'][m.k],'#fff7d5',4)})}
+for(let f of fx){f.t+=dt;x.globalAlpha=Math.max(0,1-f.t*2);path('M'+W/2+' '+(boat-50*S)+' L'+f.a+' '+f.b,'#ffdf95',5);for(let j=0;j<20;j++)dot(f.a+cos(j)*f.t*160,f.b+sin(j)*f.t*160,4,'#fff3bd');x.globalAlpha=1}fx=fx.filter(f=>f.t<.5)
+if(pen.length>1){let p='M'+pen.join(' L');path(p,'#15363b',9);path(p,'#ffdc8d',4)}}
+requestAnimationFrame(frame)
+</script></html>

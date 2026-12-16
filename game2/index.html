@@ -379,6 +379,18 @@ const gait=[
 [11,.72,.62,2],[7,.54,.76,5],[8,.83,.81,3],[6,.38,.92,4],[10,.58,.57,0],[13,.53,.63,1],[15,.61,.55,2],[12,.67,.64,5],
 [5,.47,.91,4],[10,.77,.55,0],[8,.54,.61,5],[7,.46,.72,3],[6,.53,.86,2],[7,.57,.8,1],[12,.76,.52,2],[5,.42,.95,0],
 [10,.78,.79,3],[6,.45,.86,5],[13,.79,.64,2],[5,.34,.93,4],[8,.72,.59,0],[15,.64,.5,1],[6,.45,.84,0],[9,.82,.73,5]]
+const mistBodies=new WeakMap()
+function spiritBody(img){
+ if(mistBodies.has(img))return mistBodies.get(img)
+ let layer=document.createElement('canvas');layer.width=img.naturalWidth;layer.height=img.naturalHeight
+ let brush=layer.getContext('2d'),w=layer.width,h=layer.height
+ brush.drawImage(img,0,0)
+ brush.globalCompositeOperation='destination-in'
+ let fade=brush.createLinearGradient(0,h*.69,0,h)
+ fade.addColorStop(0,'#000');fade.addColorStop(.46,'#000e');fade.addColorStop(1,'#0000')
+ brush.fillStyle=fade;brush.fillRect(0,0,w,h)
+ mistBodies.set(img,layer);return layer
+}
 function enemyRig(e,img,d,t){
 let n=e.skin,k=n>=16?n-16:-1,wing=[6,8,13,14,15,29].includes(n),spider=[3,10,24].includes(n),ghost=[1,5,9,13,21].includes(n),beast=k<0||[1,2,11,12,15].includes(k)
 let f=k>=0?['#a87131','#ffb649','#b79151','#ddd9ef','#ffc951','#adc4fa','#ff6231','#687e9e','#bb4be5','#ffaf38','#f4b0ee','#8ccbc4','#5870ca','#f1b22c','#a65344','#70954b'][k]:colors[n%13]
@@ -387,12 +399,18 @@ let side=p.x>e.x?1:-1,recoil=Math.max(0,e.flash/.08)
 shadeFoot(0,d*.41,d*.31)
 at(-side*recoil*5,(wing?b*4-5:ghost?b*4:-Math.abs(b)*3)+charge*6,side*(attack*reach*.5-charge*windup*.33-recoil*.22+sin(a)*reach*.08),()=>{
 ctx.scale(d/64*side,d/64)
-if(k>=0&&!ghost&&!wing&&!spider){
- mirror(sign=>at(9,15,sign*b*.42,()=>{joint(0,0,0,10,7,ink,f);at(0,10,-sign*b*.32,()=>{shape('M-5 -1H5L8 5H-5Z',ink);shape('M-5 3H7L8 4H-5Z',gold)})}))
+if(k>=0){
+ at(0,19,0,()=>{
+ ctx.scale(1,.38);aura(29,f)
+ for(let i=0;i<3;i++)at(0,0,a*.16+i*tau/3,()=>{
+ cutArc(21+i*2,0,1.55,f+'bd',1.2);gem(23,0,2,gold)
+ })
+ })
 }
 if(spider)mirror(sign=>{for(let i=0;i<4;i++)at(13,3,i*.39-.64+.2*sin(a+i*2+sign),()=>{shape('M0 0L18 -9L25 7L17 -5L0 3Z',ink);shape('M0 0L18 -9L21 -2L17 -7Z',f)})})
 if(ghost)mirror(sign=>at(12,15,b*.3,()=>gem(1,7,9,f+'aa')))
 let iw=62,ih=Math.min(65,iw*(img.naturalHeight/img.naturalWidth||1)),top=-ih/2-(k>=0?2:0)
+if(k>=0)img=spiritBody(img)
 if(wing||k<0&&!ghost&&!spider){
  let edge=wing?11:0,h=wing?-6:ih*.23
  for(let sign of [-1,1])at(sign*edge,h,sign*b*(wing?.22:.105),()=>{

@@ -25,7 +25,17 @@ h1{position:fixed;top:-30vh;width:100%;margin:0;font-size:min(6vh,10vw)}
 body:has(.intro:not([hidden])) #cast,body:has(.intro:not([hidden])) header strong{display:none}
 @media(max-width:720px) and (orientation:portrait){section.intro{display:flex;flex-direction:column;gap:1.5vh;top:52%;max-height:87dvh;overflow:auto;pointer-events:auto;touch-action:pan-y}section.intro *{touch-action:pan-y}#portrait{width:min(66vw,33dvh);flex:none}#panel.intro h1{margin-bottom:8px;font-size:26px}#portrait b{font-size:18px}#choose{width:100%}#avatar{width:34px;height:34px}header strong{font-size:17px}}
 @media(max-height:540px){section.intro{gap:2vw;grid-template-columns:36% 62%}#panel.intro h1{display:none}#panel.intro #choose p{margin:4px 0}#explain{margin:5px}#cast{bottom:20%}}
-#portrait #figure{position:absolute;bottom:3%;right:3%;width:30%;filter:drop-shadow(0 3px 5px #001b2a);animation:floatUp 2.4s ease-in-out infinite} @keyframes floatUp{50%{transform:translateY(-5%)}}.paired{position:relative;width:fit-content;margin:auto}.paired .little{position:absolute;bottom:0;right:-21px;width:55%}#portrait #foe{position:absolute;left:4%;bottom:4%;width:24%;z-index:2;filter:drop-shadow(0 3px 5px #000)}header,footer,#stats{text-shadow:0 1px 4px #000,0 0 7px #000}#choose{text-shadow:0 1px 6px black}#evade{position:fixed;right:4%;bottom:max(13%,86px);background:#09262be6;border-color:#72f8d8;color:#96ffe7;font-size:15px;padding:12px 17px}body:has(.intro:not([hidden])) #evade{display:none}#demo{position:absolute;bottom:2%;width:100%;height:auto;left:0;pointer-events:none;z-index:3;filter:drop-shadow(0 2px 4px #061521)}#portrait.live #foe,#portrait.live #figure{visibility:hidden}#practice{display:block;margin:6px auto 0;padding:6px 15px;color:#ffe3a5;font-size:14px}#panel:not(.intro){max-height:90dvh;overflow:auto;touch-action:pan-y}@media(max-height:540px){#panel.intro{max-height:92dvh;overflow:auto;touch-action:pan-y}#panel.intro *{touch-action:pan-y}#panel.intro #choose p{display:none}}#panel.up button{margin:4px auto}</style>
+#portrait #figure{position:absolute;bottom:3%;right:3%;width:30%;filter:drop-shadow(0 3px 5px #001b2a);animation:floatUp 2.4s ease-in-out infinite} @keyframes floatUp{50%{transform:translateY(-5%)}}.paired{position:relative;width:fit-content;margin:auto}.paired .little{position:absolute;bottom:0;right:-21px;width:55%}#portrait #foe{position:absolute;left:4%;bottom:4%;width:24%;z-index:2;filter:drop-shadow(0 3px 5px #000)}header,footer,#stats{text-shadow:0 1px 4px #000,0 0 7px #000}#choose{text-shadow:0 1px 6px black}#evade{position:fixed;right:4%;bottom:max(13%,86px);background:#09262be6;border-color:#72f8d8;color:#96ffe7;font-size:15px;padding:12px 17px}body:has(.intro:not([hidden])) #evade{display:none}#demo{position:absolute;bottom:2%;width:100%;height:auto;left:0;pointer-events:none;z-index:3;filter:drop-shadow(0 2px 4px #061521)}#portrait.live #foe,#portrait.live #figure{visibility:hidden}#practice{display:block;margin:6px auto 0;padding:6px 15px;color:#ffe3a5;font-size:14px}#panel:not(.intro){max-height:90dvh;overflow:auto;touch-action:pan-y}@media(max-height:540px){#panel.intro{max-height:92dvh;overflow:auto;touch-action:pan-y}#panel.intro *{touch-action:pan-y}#panel.intro #choose p{display:none}}#panel.up button{margin:4px auto}#panel.up{background:radial-gradient(ellipse at 50% 0,#194047,#071b27 62%);border-color:#cfb37b80;box-shadow:0 0 0 100vmax #020b155c,0 15px 60px #0009;pointer-events:auto}
+#panel.up .face{width:clamp(54px,12dvh,88px)}#panel.up h2{font-size:20px;letter-spacing:3px;margin:6px auto}
+#panel.up small{color:#95e7d8;font-size:13px}
+.gifts{display:grid;grid-template-columns:repeat(12,1fr);gap:9px 6px;margin-top:14px}
+#panel.up .gifts button{grid-column:span 4;min-width:0;display:grid;justify-items:center;gap:5px;margin:0;padding:9px 0;color:#fff3d8;font:600 clamp(13px,3.6vw,16px) serif;border-radius:13px;background:linear-gradient(165deg,color-mix(in srgb,var(--t) 14%,#081922),#081824);border-color:color-mix(in srgb,var(--t) 34%,transparent);-webkit-touch-callout:none}
+#panel.up .gifts button:nth-child(n+4){grid-column:span 3}
+#panel.up .gifts button:is(:hover,:focus-visible,:active){border-color:var(--t);box-shadow:inset 0 0 16px #ffffff17}
+.gifts svg{width:clamp(36px,7dvh,54px);color:var(--t);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--t) 42%,transparent));pointer-events:none}
+#panel.up output{display:block;font-size:12px;color:#aec7c9;min-height:18px;margin-top:12px}
+@media(max-height:460px){#panel.up .paired{display:none}#panel.up .gifts button{padding:4px 0}.gifts{margin-top:6px}}
+</style>
 <canvas id=c></canvas><header><a href="../archive.html#arcade">‹ 花园</a><strong><img id=avatar alt="">剑修</strong><button id=pause>暂停</button></header>
 <div id=stats><span id=hp></span><span id=wave></span><span id=kills></span></div><div id=xp><i id=bar></i></div>
 <button id=evade>闪身</button><button id=cast></button><footer><span id=info></span><button id=burst>剑气爆发</button></footer><section id=panel class=intro><div id=portrait><img id=painting alt="剑修境界立绘"><img id=foe alt=""><canvas id=demo width=660 height=270 aria-label="实战动作预览"></canvas><b id=caption></b><img id=figure alt="战斗造型"></div><div id=choose><h1>剑修 · 天劫篇</h1><nav aria-label="境界预览"><button>炼气</button><button>筑基</button><button>结丹</button><button>元婴</button><button>化神</button><button>炼虚</button><button>合体</button><button>大乘</button><button>真仙</button><button>金仙</button><button>太乙</button><button>大罗</button><button>道祖</button></nav><p><span id=detail></span><br>拖动或 WASD 移动 · Shift 闪身 · 空格剑气</p><div id=schools><button>九霄雷</button><button>寒霜阵</button><button>天剑雨</button></div><div id=explain></div><button id=play>从炼气开始</button><button id=practice>试战妖王</button></div></section>
@@ -362,7 +372,36 @@ else if(f.k===1){let r=f.r*(1-f.t*1.6);circle(0,0,r,'#8feeff33');circle(0,0,r,'#
 else{circle(0,0,f.r,'#ffb54420');circle(0,0,f.r,gold,1);for(let j=0;j<14;j++){let y=(1-(f.t*2+j*.38)%1)*f.r*1.55-f.r;let x=sin(j*13)*f.r*.72;sword(x,y,1.87,gold)}}
 })
 }
-function menu(m,t,s,opts){mode=m;stick=null;keys={};panel.className='';panel.hidden=false;panel.innerHTML='<div class="paired"><img class=face src="'+art(realm)+'" alt="'+names[realm]+'"><img class=little src="'+skinSrc(realm)+'" alt="战斗造型"></div><h2>'+t+'</h2><p>'+s+'</p>';for(let [l,f] of opts){let b=document.createElement('button');b.textContent=l;b.onclick=f;panel.append(b)}hud()}
+const sigils={
+凝锋:['#ffca75','M9 44L43 10L54 6L50 17L16 51Z M9 35L25 51M8 54L16 46M20 24V8M12 16H28M37 42H51M44 35V49'],
+御剑:['#6ee4ff','M28 40V15L32 4L36 15V40ZM23 40H41M32 40V53M15 44L7 22L8 13L14 20L21 42ZM49 44L57 22L56 13L50 20L43 42ZM11 46L24 41M40 41L53 46'],
+迅影:['#c6a5ff','M6 23H38C54 22 50 4 39 12M11 32H50Q62 31 55 22M5 41H31C49 41 43 60 32 52'],
+回春:['#81efac','M32 51Q11 35 32 7Q53 35 32 51ZM32 51Q6 51 5 23Q24 27 32 51ZM32 51Q58 51 59 23Q40 27 32 51ZM13 55H51'],
+紫金葫芦:['#e2a2ff','M27 7H37V13Q49 22 40 31C63 47 40 61 32 57C24 61 1 47 24 31Q15 22 27 13ZM21 30H43M32 37L38 44L32 51L26 44ZM42 30Q55 23 53 44'],
+玲珑塔:['#8cbdff','M32 5V12L12 24L52 24L32 12M21 25V31L9 39H55L43 31V25M18 39V46L6 55H58L46 46V39M30 27V32M34 27V32M29 54V46H35V54'],
+青鸾剑:['#63f5de','M32 5L37 20L32 54L27 20ZM26 38Q9 35 4 12L24 27ZM38 38Q55 35 60 12L40 27ZM15 34L23 43L28 44M49 34L41 43L36 44M23 50H41M32 51V59'],
+灵狐:['#ffa788','M12 32L6 7L25 21L32 18L39 21L58 7L52 32L57 41L42 47L32 57L22 47L7 41ZM16 33L26 39L21 39ZM48 33L38 39L43 39ZM29 48H35L32 51ZM32 25L35 30L32 35L29 30Z']}
+function gifts(t,summary,opts){
+ panel.className='up'
+ let note=summary.split('<br>')[0].replace('新招式 · ','')
+ panel.innerHTML='<div class="paired"><img class=face src="'+art(realm)+'" alt=""><img class=little src="'+skinSrc(realm)+'" alt=""></div><h2>'+t+'</h2>'+(opts.length===3||stages.includes(lv)?'<small>✦ '+note+' ✦</small>':'')+'<div class="gifts"></div><output aria-live="polite">轻触选择 · 长按查看</output>'
+ let grid=panel.querySelector('.gifts'),tip=panel.querySelector('output')
+ opts.forEach(([label,choose],i)=>{
+ let [name,effect]=label.split(' · '),[tone,path]=sigils[name],b=document.createElement('button'),timer,held=false
+ let desc=effect+(i>=3&&relic>=0?(relic===i-3?' · 已装备':' · 替换当前法宝'):'')
+ b.style.setProperty('--t',tone);b.setAttribute('aria-label',name+'，'+desc)
+ b.innerHTML='<svg aria-hidden="true" viewBox="0 0 64 64"><path d="'+path+'" fill="currentColor" fill-opacity=".24" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>'+name
+ let show=()=>tip.textContent=desc,stop=()=>clearTimeout(timer)
+ b.onpointerdown=()=>{held=false;timer=setTimeout(()=>{held=true;show()},390)}
+ b.onpointerup=b.onpointercancel=b.onpointerleave=stop
+ b.onpointerenter=e=>{if(e.pointerType==='mouse')show()}
+ b.onfocus=()=>{if(b.matches(':focus-visible'))show()}
+ b.oncontextmenu=e=>e.preventDefault()
+ b.onclick=e=>{stop();if(held&&e.detail){held=false;return}if(mode==='up')choose()}
+ grid.append(b)
+ });hud()
+}
+function menu(m,t,s,opts){mode=m;stick=null;keys={};panel.className='';panel.hidden=false;if(m==='up')return gifts(t,s,opts);panel.innerHTML='<div class="paired"><img class=face src="'+art(realm)+'" alt="'+names[realm]+'"><img class=little src="'+skinSrc(realm)+'" alt="战斗造型"></div><h2>'+t+'</h2><p>'+s+'</p>';for(let [l,f] of opts){let b=document.createElement('button');b.textContent=l;b.onclick=f;panel.append(b)}hud()}
 pause.onclick=()=>{if(mode=='paused')run();else if(mode=='run'){pause.textContent='继续';menu('paused','收剑暂歇','红色路径提示扑击，按 Shift 或点闪身躲避。<br>每境十层，五层选功法，十层斩妖王。<br>斩王后躲过三道天雷。五层可选法宝，灵狐每 1.25 秒出击，其余每 5 秒发动。',[['继续',run],[sound?'关闭音效':'开启音效',()=>{sound=!sound;run()}],['重新开始',start]])}}
 onblur=()=>{keys={};stick=null;if(mode=='run')pause.onclick()}
 function upgrade(up=false){

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf7ef">
+  <meta name="description" content="输入生辰，读一份自己的八字命书。命格、事业财运、感情姻缘、学业成长与每月运势，按传统方法排盘，白话解读。">
+  <title>观时 · 八字算命与流年运势</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/brush.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="./assets/shanshui.webp" as="image">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./third-party/lunar.js"></script>
+  <script defer src="./calendar.js"></script>
+  <script defer src="./cities.js"></script>
+  <script defer src="./readings.js"></script>
+  <link rel="stylesheet" href="./book.css">
+  <script defer src="./destiny.js"></script>
+  <script defer src="./book.js"></script>
+  <script defer src="./ui.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-book-main" viewBox="0 0 24 24"><path d="m12 2 2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6Z"/><path d="M4 3v4M2 5h4m13 12v4m-2-2h4"/></symbol>
+  <symbol id="i-book-money" viewBox="0 0 24 24"><path d="M6.4 10a6 6 0 0 1 11.2 0M2 8q10 7 20 0l-4.3 10a27 27 0 0 1-11.4 0Z"/><path d="M9 15q3 1 6 0"/></symbol>
+  <symbol id="i-book-love" viewBox="0 0 24 24"><path d="M12 21C10 19 2 14 2 8.5a5.3 5.3 0 0 1 10-2 5.3 5.3 0 0 1 10 2C22 14 14 19 12 21Z"/><path d="M6 9c0-1 .6-1.7 1.6-2"/></symbol>
+  <symbol id="i-book-study" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5L2 8ZM6 11v6q6 4 12 0v-6m4-3v8"/></symbol>
+  <symbol id="i-book-year" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 8 8 0 0 0 10 10Z"/><path d="m17 2 1.25 3.75L22 7l-3.75 1.25L17 12l-1.25-3.75L12 7l3.75-1.25Z"/></symbol>
+  <symbol id="i-book-chart" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18m6-18v18M3 12h18"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.85 7.55M3 5.9v5.2h5.2M12 7.5v5l3.4 2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.2C9.6 4 6.2 3.8 2 4.6v14.8c4.4-.95 7.7-.35 10 1.35 2.25-1.7 5.6-2.3 10-1.35V4.6C17.8 3.8 14.4 4 12 6.2Zm0 0v14.1"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h3m4 0h11"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h2m4 0h2m-8 3.5h2"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="m15 5 4 4M4 16 17 3a1.7 1.7 0 0 1 2.4 0l1.7 1.7a1.7 1.7 0 0 1 0 2.4L8 20 3 21Z"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4Z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15.5 5V4.5A1.5 1.5 0 0 0 14 3H5a2 2 0 0 0-2 2v9a1.5 1.5 0 0 0 1.5 1.5H5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18m-12 0V3h6v3M5 6l1 13a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-13m-9 4v7m4-7v7"/></symbol>
+  <symbol id="i-man" viewBox="0 0 24 24"><circle cx="9.6" cy="14.4" r="6.35"/><path d="m14.2 9.8 7-7m-6.1 0h6.1v6.1"/></symbol>
+  <symbol id="i-woman" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="6.1"/><path d="M12 14.7v7.2m-4-3.6h8"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41m0-14.14-1.41 1.41M6.34 17.66l-1.41 1.41"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M9.3 17.7V6l11-2.5v12M9.3 9l11-2.5"/><ellipse cx="6.3" cy="18.1" rx="3" ry="2.25" transform="rotate(-16 6.3 18.1)"/><ellipse cx="17.3" cy="15.5" rx="3" ry="2.25" transform="rotate(-16 17.3 15.5)"/></symbol>
+</svg>
+<div class="shell">
+  <div class="scene" aria-hidden="true">
+    <div class="canvas">
+      <img fetchpriority="high" src="./assets/shanshui.webp" alt="" width="1586" height="992">
+      <svg class="dial" viewBox="-300 -300 600 600" id="dial"></svg>
+    </div>
+  </div>
+  <header class="top">
+    <button class="brand" id="brand" type="button" aria-label="观时，返回排盘首页">
+      <img alt="" width="39" height="39" src="./assets/mark.svg"><span>观时</span>
+    </button>
+    <nav aria-label="工具">
+      <button class="nav-link" type="button" id="open-history"><svg class="icon"><use href="#i-clock"/></svg><span>排盘记录</span></button>
+      <button class="nav-link" type="button" id="open-help"><svg class="icon"><use href="#i-book"/></svg><span>使用说明</span></button>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <button class="music" id="music" type="button" aria-label="播放背景音乐" aria-pressed="false" title="播放背景音乐">
+        <svg class="icon"><use href="#i-note"/></svg>
+        <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      </button>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="entry" id="entry" aria-labelledby="home-title">
+      <div class="intro">
+        <div class="titleline"><h1 id="home-title" tabindex="-1">八字算命</h1><span class="seal" aria-hidden="true">四柱</span></div>
+        <p>输入生辰，读一份自己的命书</p>
+      </div>
+      <form id="birth" autocomplete="off">
+        <div class="group">
+          <div class="field-head">
+            <label for="year">出生日期</label>
+            <div role="group" class="segments" aria-label="历法">
+              <button type="button" id="gregorian" aria-pressed="true">公历</button>
+              <button type="button" id="lunar" aria-pressed="false">农历</button>
+            </div>
+          </div>
+          <div class="fields date-fields">
+            <select aria-label="出生年份" id="year" required></select>
+            <select aria-label="出生月份" id="month" required></select>
+            <select aria-label="出生日期" id="day" required></select>
+          </div>
+        </div>
+        <div class="group">
+          <div class="field-head">
+            <label for="hour">出生时间<span class="zone">北京时间</span></label>
+            <label class="check"><input type="checkbox" id="unknown"><span class="checkmark"><svg class="icon"><use href="#i-check"/></svg></span>不知道几点</label>
+          </div>
+          <div class="fields time-fields">
+            <select aria-label="出生小时" id="hour" required></select>
+            <select aria-label="出生分钟" id="minute" required></select>
+          </div>
+        </div>
+        <div class="gender-row group">
+          <div class="gender" role="radiogroup" aria-label="性别">
+            <span class="label">性别</span>
+            <label><input type="radio" name="gender" value="1" checked><span><svg class="icon"><use href="#i-man"/></svg>男</span></label>
+            <label><input type="radio" name="gender" value="0"><span><svg class="icon"><use href="#i-woman"/></svg>女</span></label>
+          </div>
+          <button type="button" id="settings" class="text-action"><svg class="icon"><use href="#i-settings"/></svg>更多设置</button>
+        </div>
+        <fieldset class="ask"><legend>想算什么？</legend>
+          <div class="ask-options">
+            <label><input type="radio" name="topic" value="main" checked><span><svg class="icon"><use href="#i-book-main"/></svg>命格总评</span></label>
+            <label><input type="radio" name="topic" value="money"><span><svg class="icon"><use href="#i-book-money"/></svg>事业财运</span></label>
+            <label><input type="radio" name="topic" value="love"><span><svg class="icon"><use href="#i-book-love"/></svg>感情姻缘</span></label>
+            <label><input type="radio" name="topic" value="year"><span><svg class="icon"><use href="#i-book-year"/></svg>流年运势</span></label>
+          </div>
+        </fieldset>
+        <p id="custom-rule" class="custom-rule" hidden></p>
+        <div class="alert" id="error" role="alert" hidden></div>
+        <button class="primary submit" id="submit" type="submit"><span class="flourish" aria-hidden="true"></span><span>开始测算</span><span class="flourish" aria-hidden="true"></span></button>
+        <div class="privacy"><svg class="icon"><use href="#i-lock"/></svg>仅在本机计算，出生信息不会上传</div>
+      </form>
+      <noscript>请开启浏览器的 JavaScript 功能后使用排盘。</noscript>
+    </section>
+    <section id="result" class="result" aria-labelledby="result-title" hidden></section>
+  </main>
+  <footer class="foot garden-foot"><a href="../../archive.html#guanshi">← 数字花园</a><span>仅供传统文化学习与娱乐参考</span></footer>
+</div>
+<dialog id="modal" aria-labelledby="modal-title">
+  <div class="modal-top"><h2 id="modal-title"></h2>
+    <button type="button" class="icon-button" id="close" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button>
+  </div>
+  <div id="modal-body" class="modal-body"></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
